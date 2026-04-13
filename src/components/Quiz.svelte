@@ -49,8 +49,8 @@
 
 <style>
   :global(body) {
-    background-color: #0f172a;
-    color: #f8fafc;
+    background-color: #061f10;
+    color: #ecfdf5;
     font-family: 'Inter', system-ui, sans-serif;
     display: flex;
     justify-content: center;
@@ -61,7 +61,7 @@
 
   .quiz-container {
     text-align: center;
-    background: #1e293b;
+    background: #0b2b1a;
     padding: 3rem;
     border-radius: 1rem;
     box-shadow: 0 10px 25px rgba(0,0,0,0.3);
@@ -84,8 +84,8 @@
     width: 100%;
     padding: 0.8rem 1rem;
     border-radius: 0.5rem;
-    border: 2px solid #334155;
-    background: #0f172a;
+    border: 2px solid #166534;
+    background: #061f10;
     color: white;
     font-size: 1.1rem;
     transition: border-color 0.3s;
