@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Profesional: Crack de la Escuadra</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-red: #ef4444;
+            --bg-dark: #0f172a;
+            --surface-dark: #1e293b;
+            --text-light: #f8fafc;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: 'Inter', system-ui, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .quiz-container {
+            text-align: center;
+            background: var(--surface-dark);
+            padding: 3rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            max-width: 550px;
+            width: 90%;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        h1 {
+            color: var(--primary-red);
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        input {
+            width: 100%;
+            padding: 1.2rem;
+            box-sizing: border-box;
+            border-radius: 0.75rem;
+            border: 2px solid #334155;
+            background: rgba(15, 23, 42, 0.8);
+            color: white;
+            font-size: 1.2rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--primary-red);
+            box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .hint {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-top: 0.75rem;
+        }
+
+        #message-box {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            background: rgba(239, 68, 68, 0.08);
+            border-left: 5px solid var(--primary-red);
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            pointer-events: none;
+        }
+
+        #message-box.show {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .response-text {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #fca5a5;
+            margin: 0;
+        }
+
+        /* Senior Touch: Subtle background glow */
+        .glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(239, 68, 68, 0.15) 0%, transparent 70%);
+            transform: translate(-50%, -50%);
+            z-index: -1;
+            filter: blur(50px);
+        }
+    </style>
+</head>
+<body>
+    <div class="glow"></div>
+    
+    <main class="quiz-container">
+        <h1>¿Quién es el más crack de la escuadra?</h1>
+        
+        <div class="input-group">
+            <input 
+                type="text" 
+                id="nameInput" 
+                placeholder="Escribe el nombre aquí..."
+                autocomplete="off"
+            >
+            <p class="hint">Presiona enter para descubrir la verdad</p>
+        </div>
+
+        <div id="message-box">
+            <p class="response-text" id="responseText"></p>
+        </div>
+    </main>
+
+    <script>
+        const input = document.getElementById('nameInput');
+        const box = document.getElementById('message-box');
+        const text = document.getElementById('responseText');
+
+        input.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                const name = input.value.trim().toLowerCase();
+                
+                // Animación básica: Ocultar si ya estaba mostrado
+                box.classList.remove('show');
+                
+                setTimeout(() => {
+                    if (name === 'sauscedo') {
+                        text.innerText = 'Ya lo sabíamos';
+                        box.classList.add('show');
+                    } else if (name === 'ticona') {
+                        text.innerText = 'Felicidades eres muy inteligente';
+                        box.classList.add('show');
+                    } else if (name !== '') {
+                        text.innerText = 'Intenta con otro nombre...';
+                        box.classList.add('show');
+                    }
+                }, 100);
+            }
+        });
+
+        // Focus al cargar para UX Senior
+        window.onload = () => input.focus();
+    </script>
+</body>
+</html>
